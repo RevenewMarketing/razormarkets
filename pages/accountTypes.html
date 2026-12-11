@@ -515,7 +515,7 @@
             <h2 data-w-id="e48ca9fc-cfbd-2b70-b5e5-500e709b94b5" class="h2 text-center">Choose Your
               Trading <span class="span-text">Edge</span></h2>
           </div>
-          <div class="pricing-cards-scroll">
+          <div class="pricing-cards-scroll pricing-cards--six">
             <div class="pricing-cards-grid">
               
               <!-- Razor Spark -->
@@ -604,7 +604,7 @@
                 <div class="pricing-card-header">
                   <img src="../assets/accountTypes/account-ignite.svg" alt="Razor Ignite" class="pricing-card-icon" />
                   <h3 class="pricing-card-name">Razor Ignite</h3>
-                  <span class="pricing-card-type">Bonus Account</span>
+                  <span class="pricing-card-type pricing-card-type--one-line">100% Micro Bonus Account</span>
                   <div class="pricing-card-price">R50/$3</div>
                   <span class="pricing-card-deposit-label">Min. Deposit</span>
                 </div>
@@ -618,12 +618,64 @@
                 </div>
                 <a href="https://crm.razormarkets.co.za/register/" target="_blank" class="pricing-card-cta">Open Ignite</a>
               </div>
-              
+
+              <!-- Razor Synthetics (New) -->
+              <!-- OPEN ITEMS (Razor Markets to confirm): final card name, portal deep link that preselects
+                   Synthetics (uses the standard register link until then), card position, compliance wording -->
+              <div class="pricing-card pricing-card--synthetics">
+                <div class="pricing-card-badge pricing-card-badge--new">NEW</div>
+                <div class="pricing-card-header">
+                  <img src="../assets/accountTypes/account-synthetics.svg" alt="Razor Synthetics account icon: a pulse line with a clock" class="pricing-card-icon" width="56" height="56" />
+                  <h3 class="pricing-card-name">Razor Synthetics</h3>
+                  <span class="pricing-card-type pricing-card-type--one-line">24/7 Synthetics Account</span>
+                  <div class="pricing-card-price">R100/$6</div>
+                  <span class="pricing-card-deposit-label">Min. Deposit</span>
+                </div>
+                <div class="pricing-card-divider"></div>
+                <div class="pricing-card-body">
+                  <div class="pricing-card-row"><span>Platform</span><strong>MT5</strong></div>
+                  <div class="pricing-card-row"><span>Markets</span><strong>Volatility, Crash &amp; Boom, Synthetic Indices</strong></div>
+                  <div class="pricing-card-row"><span>Trading hours</span><strong>24/7, incl. weekends</strong></div>
+                  <div class="pricing-card-row"><span>Instruments</span><strong>24</strong></div>
+                  <div class="pricing-card-row"><span>Spreads</span><strong>From 1 pip</strong></div>
+                  <div class="pricing-card-row"><span>Leverage</span><strong>1:500</strong></div>
+                  <div class="pricing-card-row"><span>Withdrawals</span><strong>Instant</strong></div>
+                </div>
+                <a href="https://crm.razormarkets.co.za/register/" target="_blank" rel="noopener" class="pricing-card-cta"
+                  data-track-event="open_synthetics" data-account-type="synthetics"
+                  aria-label="Open Synthetics: open a Razor Synthetics account in the client portal (opens in a new tab)">Open Synthetics</a>
+                <button type="button" class="pricing-card-link" aria-haspopup="dialog" aria-controls="synthetics-instruments"
+                  aria-label="View all 24 instruments in the Razor Synthetics account">View all 24 instruments</button>
+              </div>
+
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Razor Synthetics instrument list (opened by "View all 24 instruments") -->
+    <dialog id="synthetics-instruments" class="instruments-dialog" aria-labelledby="synthetics-instruments-title">
+      <div class="instruments-dialog-inner">
+        <div class="instruments-dialog-header">
+          <h3 id="synthetics-instruments-title" class="instruments-dialog-title">Razor Synthetics instruments</h3>
+          <button type="button" class="instruments-dialog-close" aria-label="Close instrument list">&times;</button>
+        </div>
+        <table class="instruments-table">
+          <thead>
+            <tr><th scope="col">Group</th><th scope="col">Instruments</th><th scope="col">Count</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Volatility Indices</th><td>VIX 10 to VIX 250 (new tick every 1 or 2 seconds)</td><td>11</td></tr>
+            <tr><th scope="row">Crash &amp; Boom Indices</th><td>Boom &amp; Crash 300, 500, 600, 900, 1000</td><td>10</td></tr>
+            <tr><th scope="row">Synthetic markets</th><td>GOLD, NAS100 and US30 .SYNTHETIC</td><td>3</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="2">Total</th><td>24</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </dialog>
     
     <section class="section">
       <div class="container">
@@ -919,6 +971,41 @@
     })();
   </script>
   <!-- ===== END CUSTOM MOBILE NAV SCRIPT ===== -->
+
+  <!-- Razor Synthetics: instrument list dialog + separate click tracking (GTM custom event) -->
+  <script>
+    (function () {
+      var dialog = document.getElementById('synthetics-instruments');
+      var opener = document.querySelector('[aria-controls="synthetics-instruments"]');
+      if (dialog && opener) {
+        opener.addEventListener('click', function () {
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else dialog.setAttribute('open', '');
+        });
+        dialog.querySelector('.instruments-dialog-close').addEventListener('click', function () {
+          if (typeof dialog.close === 'function') dialog.close();
+          else dialog.removeAttribute('open');
+        });
+        // Clicking the dimmed backdrop (outside the inner panel) closes the list
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog && typeof dialog.close === 'function') dialog.close();
+        });
+        // Return keyboard focus to the link that opened the list
+        dialog.addEventListener('close', function () { opener.focus(); });
+      }
+
+      document.querySelectorAll('[data-track-event]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: el.getAttribute('data-track-event'),
+            account_type: el.getAttribute('data-account-type'),
+            link_url: el.href
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
