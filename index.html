@@ -2234,9 +2234,11 @@
     });
   </script>
 
-  <!-- Chatbot Widget -->  <div class="chatbot-backdrop" id="chatbotBackdrop"></div>
+  <!-- Chatbot Widget (disabled). Its backdrop is inside the comment as well: left rendered, the invisible
+       full-screen fixed layer with backdrop-filter: blur() re-blurred the whole page on every scroll frame. -->
+  <!-- <div class="chatbot-backdrop" id="chatbotBackdrop"></div>
 
-  <!-- <div class="chatbot-container">
+  <div class="chatbot-container">
     <button class="chatbot-button" id="chatbotToggle" aria-label="Toggle chatbot">
       <div class="chatbot-pulse"></div>
       <svg class="chatbot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
