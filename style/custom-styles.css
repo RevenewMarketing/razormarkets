@@ -4504,7 +4504,9 @@ body.intro-active {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  padding: 5px 40px;
+  /* Uneven side padding moves the text down the band into the visible part of the corner
+     (with 40px each side it sat ~13px too far up-left and the card edge cut off the first letter). */
+  padding: 5px 27px 5px 53px;
   transform: rotate(45deg);
   z-index: 2;
   text-transform: uppercase;
@@ -4705,10 +4707,10 @@ body.intro-active {
   }
 }
 
-/* ===== ACCOUNT TYPES PAGE: SIX-CARD GRID (adds Razor Synthetics) =====
-   Scoped to .pricing-cards--six so the homepage's five-card row is unchanged.
+/* ===== SIX-CARD GRID (homepage + Account Types, adds Razor Synthetics) =====
    1200px+ : 3 columns (two rows) | 768-1199px : 2 columns | under 768px : 1 column.
-   Grid rows stretch, so cards in the same row stay equal height. */
+   Grid rows stretch, so cards in the same row stay equal height.
+   Max widths keep the cards tall and narrow, close to the original five-in-a-row shape. */
 .pricing-cards--six {
   overflow-x: visible;
 }
@@ -4716,14 +4718,14 @@ body.intro-active {
 .pricing-cards--six .pricing-cards-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   min-width: 0;
-  max-width: 1080px;
+  max-width: 840px;
   margin: 0 auto;
 }
 
 @media (max-width: 1199px) {
   .pricing-cards--six .pricing-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 760px;
+    max-width: 600px;
   }
 }
 
@@ -4746,7 +4748,7 @@ body.intro-active {
   white-space: nowrap;
 }
 
-/* "View all 24 instruments" link under the Synthetics button */
+/* "View all 24" instruments link on the Synthetics card */
 .pricing-card-link {
   margin-top: 12px;
   padding: 2px 4px;
@@ -4762,6 +4764,16 @@ body.intro-active {
 
 .pricing-card-link:hover {
   color: #1e40c8;
+}
+
+/* Same link sitting as the value of the Synthetics "Instruments" row */
+.pricing-card-link--row {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: inherit;
 }
 
 .pricing-card-link:focus-visible,
