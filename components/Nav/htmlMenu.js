@@ -57,7 +57,7 @@ let navigation = `
       <div class="navbar-item has-dropdown">
         <a class="navbar-link">Support</a>
         <div class="navbar-dropdown">
-          <a class="navbar-item ${action('/faqs')}" href="/pages/faqs.html">FAQs</a>
+          <a class="navbar-item ${action('/faqs')}" href="/pages/FAQs.html">FAQs</a>
           <a class="navbar-item ${action('/legaldocs')}" href="/pages/legalDocs.html">Legal Documents</a>
           <a class="navbar-item ${action('/contact')}" href="/pages/contact.html">Contact</a>
         </div>
