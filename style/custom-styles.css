@@ -4504,7 +4504,9 @@ body.intro-active {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  padding: 5px 40px;
+  /* Uneven side padding moves the text down the band into the visible part of the corner
+     (with 40px each side it sat ~13px too far up-left and the card edge cut off the first letter). */
+  padding: 5px 27px 5px 53px;
   transform: rotate(45deg);
   z-index: 2;
   text-transform: uppercase;
@@ -4663,7 +4665,8 @@ body.intro-active {
 [data-theme="light"] .pricing-card--classic,
 [data-theme="light"] .pricing-card--blaze,
 [data-theme="light"] .pricing-card--surge,
-[data-theme="light"] .pricing-card--ignite {
+[data-theme="light"] .pricing-card--ignite,
+[data-theme="light"] .pricing-card--synthetics {
   background: #ffffff;
 }
 
@@ -4702,6 +4705,176 @@ body.intro-active {
   .pricing-card-row {
     font-size: 14px;
   }
+}
+
+/* ===== SIX-CARD GRID (homepage + Account Types, adds Razor Synthetics) =====
+   1200px+ : 3 columns (two rows) | 768-1199px : 2 columns | under 768px : 1 column.
+   Grid rows stretch, so cards in the same row stay equal height.
+   Max widths keep the cards tall and narrow, close to the original five-in-a-row shape. */
+.pricing-cards--six {
+  overflow-x: visible;
+}
+
+.pricing-cards--six .pricing-cards-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1199px) {
+  .pricing-cards--six .pricing-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pricing-cards--six .pricing-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
+/* "NEW" ribbon: same band width as "MOST POPULAR" (161px) so it crosses the corner identically */
+.pricing-card-badge--new {
+  min-width: 161px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Tag pills that must stay on one line (Ignite, Synthetics) */
+.pricing-card-type--one-line {
+  white-space: nowrap;
+}
+
+/* "View all 24" instruments link on the Synthetics card */
+.pricing-card-link {
+  margin-top: 12px;
+  padding: 2px 4px;
+  background: none;
+  border: 0;
+  font-family: Outfit, sans-serif;
+  font-size: 13px;
+  color: #305bf3;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.pricing-card-link:hover {
+  color: #1e40c8;
+}
+
+/* Same link sitting as the value of the Synthetics "Instruments" row */
+.pricing-card-link--row {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: inherit;
+}
+
+.pricing-card-link:focus-visible,
+.instruments-dialog-close:focus-visible {
+  outline: 2px solid #305bf3;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Instrument list dialog (white panel, same look in dark and light mode) */
+.instruments-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  font-family: Outfit, sans-serif;
+}
+
+.instruments-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.instruments-dialog-inner {
+  padding: 24px;
+}
+
+.instruments-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.instruments-dialog-title {
+  margin: 0;
+  font-family: Outfit, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+  word-spacing: 2px;
+  color: #1f2937 !important;
+  -webkit-text-fill-color: #1f2937;
+}
+
+.instruments-dialog-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 217, 163, 0.1);
+  color: #1f2937;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.instruments-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.instruments-table th,
+.instruments-table td {
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: top;
+  color: #1f2937;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.instruments-table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(31, 41, 55, 0.65);
+}
+
+.instruments-table tbody th {
+  font-weight: 600;
+  color: #111827;
+}
+
+.instruments-table th:last-child,
+.instruments-table td:last-child {
+  text-align: right;
+}
+
+.instruments-table tfoot th,
+.instruments-table tfoot td {
+  font-weight: 700;
+  border-bottom: 0;
 }
 /* Hide section tag icons sitewide */
 .tag-icon {

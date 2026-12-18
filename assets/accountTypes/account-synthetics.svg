@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63 63" width="63" height="63">
+  <!-- Razor Synthetics: same blue circle as the other account icons; pulse line + clock = markets that never stop -->
+  <defs>
+    <radialGradient id="rs-synthetics-bg" cx="-16.3" cy="33.3" r="74.1" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#61CDFF"/>
+      <stop offset="1" stop-color="#305BF3"/>
+    </radialGradient>
+  </defs>
+  <circle cx="31.5" cy="31.5" r="31.5" fill="url(#rs-synthetics-bg)"/>
+  <path d="M9.5 31.5h7.5l3.5-8.5 5.5 17 4.5-12.5 2.5 4h5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44.5" cy="37.5" r="9.5" fill="#FFFFFF"/>
+  <path d="M44.5 32.6v5.1l3.4 2.2" fill="none" stroke="#305BF3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
