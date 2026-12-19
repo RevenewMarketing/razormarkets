@@ -42,7 +42,7 @@
     radial-gradient(1px 1px at 260px 90px, rgba(255, 255, 255, 0.4), transparent),
     radial-gradient(1px 1px at 300px 180px, rgba(255, 255, 255, 0.35), transparent);
   background-size: 320px 200px;
-  animation: twinkle 4s ease-in-out infinite alternate, driftSmall 60s linear infinite;
+  animation: twinkle 4s ease-in-out infinite alternate;
 }
 
 .stars-medium {
@@ -54,7 +54,7 @@
     radial-gradient(1.5px 1.5px at 150px 250px, rgba(255, 255, 255, 0.5), transparent),
     radial-gradient(1.5px 1.5px at 350px 50px, rgba(255, 255, 255, 0.45), transparent);
   background-size: 450px 300px;
-  animation: twinkle 6s ease-in-out infinite alternate-reverse, driftMedium 45s linear infinite;
+  animation: twinkle 6s ease-in-out infinite alternate-reverse;
 }
 
 .stars-large {
@@ -65,7 +65,7 @@
     radial-gradient(2.5px 2.5px at 250px 400px, rgba(200, 220, 255, 0.7), transparent),
     radial-gradient(2px 2px at 500px 100px, rgba(255, 255, 255, 0.55), transparent);
   background-size: 700px 500px;
-  animation: twinkle 8s ease-in-out infinite alternate, driftLarge 30s linear infinite;
+  animation: twinkle 8s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
@@ -80,33 +80,10 @@
   }
 }
 
-/* Subtle drift animations - each layer moves differently for depth */
-@keyframes driftSmall {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 320px 200px;
-  }
-}
-
-@keyframes driftMedium {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: -450px 300px;
-  }
-}
-
-@keyframes driftLarge {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 700px -250px;
-  }
-}
+/* Note: the star layers used to also drift via animated background-position. That property can't be
+   GPU-composited, so all three full-screen layers (200% viewport height) were repainted every frame and
+   made scrolling janky. Depth now comes from the twinkle (opacity, composited) plus the scroll parallax.
+   If drift is wanted back, animate the CSS `translate` property on oversized layers instead. */
 
 /* Shooting stars */
 .shooting-star {
